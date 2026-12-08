@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHRONO LAB | เหนือกาลเวลา ในทุกวินาที</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display (Luxury Serif) & Prompt (Thai UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:wght@500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'espresso-dark': '#0e0906',
+            'espresso-mid': '#18100b',
+            'espresso-card': '#22160f',
+            'champagne': '#f3d59b',
+            'gold-rich': '#d4a359',
+            'rose-gold': '#b8843f',
+            'bronze-deep': '#8c5a2b',
+            'cream-text': '#f7efe2',
+            'taupe-muted': '#bfa993',
+          },
+          fontFamily: {
+            sans: ['"Prompt"', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+            display: ['"Cormorant Garamond"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Warm Luxury Styling */
+    body {
+      background-color: #0e0906;
+      color: #f7efe2;
+      font-family: 'Prompt', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Studio Warm Amber & Golden Bokeh Background */
+    .hero-studio-bg {
+      background:
+        radial-gradient(circle at 75% 45%, rgba(212, 163, 89, 0.20) 0%, rgba(140, 90, 43, 0.08) 38%, transparent 65%),
+        radial-gradient(circle at 18% 20%, rgba(243, 213, 155, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(184, 132, 63, 0.14) 0%, transparent 45%),
+        linear-gradient(135deg, #0e0906 0%, #18100b 50%, #0e0906 100%);
+    }
+
+    .card-studio-bg {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(212, 163, 89, 0.16) 0%, rgba(34, 22, 15, 0.4) 55%, #120b07 100%);
+    }
+
+    /* Metallic Gold Text & Buttons */
+    .text-gold-metallic {
+      background: linear-gradient(135deg, #fff1cf 0%, #f3d59b 30%, #d4a359 65%, #b8843f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gold-metallic {
+      background: linear-gradient(135deg, #f3d59b 0%, #d4a359 48%, #b8843f 100%);
+      color: #0e0906;
+      box-shadow: 0 8px 24px -6px rgba(212, 163, 89, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold-metallic:hover {
+      background: linear-gradient(135deg, #fae4b8 0%, #e2b56e 50%, #c8944d 100%);
+      box-shadow: 0 12px 30px -4px rgba(243, 213, 155, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold-outline {
+      border: 1px solid rgba(212, 163, 89, 0.6);
+      color: #f3d59b;
+      background: rgba(24, 16, 11, 0.65);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold-outline:hover {
+      border-color: #f3d59b;
+      background: linear-gradient(135deg, rgba(243, 213, 155, 0.18) 0%, rgba(184, 132, 63, 0.12) 100%);
+      box-shadow: 0 0 20px rgba(212, 163, 89, 0.25);
+    }
+
+    /* Subtle Bokeh Orbs */
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(243, 213, 155, 0.35) 0%, rgba(212, 163, 89, 0.08) 50%, transparent 75%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    /* Active Category Card Border */
+    .category-active {
+      border-color: #d4a359 !important;
+      background: linear-gradient(145deg, rgba(212, 163, 89, 0.14) 0%, rgba(34, 22, 15, 0.95) 100%) !important;
+      box-shadow: 0 0 28px rgba(212, 163, 89, 0.18);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-rich selection:text-espresso-dark">
+
+  <!-- ==========================================
+       1. STICKY HEADER (ส่วนหัว)
+  =========================================== -->
+  <header class="sticky top-0 z-50 bg-espresso-dark/90 backdrop-blur-md border-b border-bronze-deep/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <span class="w-10 h-10 rounded-full border border-gold-rich/70 bg-espresso-card flex items-center justify-center text-champagne group-hover:border-champagne transition-colors shadow-inner">
+            <!-- Luxury Crown Emblem -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 16L3 6l5.5 4L12 4l3.5 6L21 6l-2 10H5zm0 2h14v2H5v-2z"/>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.2em] text-gold-metallic leading-none">
+              CHRONO LAB
+            </span>
+            <span class="text-[10px] tracking-[0.3em] text-taupe-muted uppercase mt-1">Timeless Elegance</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+          <a href="#home" class="text-taupe-muted hover:text-champagne transition-colors">หน้าแรก</a>
+          <a href="#collections" class="text-taupe-muted hover:text-champagne transition-colors">คอลเลกชัน</a>
+          <a href="#specs" class="text-taupe-muted hover:text-champagne transition-colors">สเปกนาฬิกา</a>
+          <a href="#warranty" class="text-taupe-muted hover:text-champagne transition-colors">การรับประกัน</a>
+          <a href="#contact" class="px-5 py-2.5 rounded-xl btn-gold-metallic font-semibold">
+            ติดต่อกลับ
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="เปิดเมนู" class="md:hidden p-2.5 rounded-xl text-champagne hover:bg-espresso-card border border-bronze-deep/30 focus:outline-none">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-espresso-mid border-b border-bronze-deep/40">
+      <div class="px-4 pt-2 pb-5 space-y-2">
+        <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-cream-text hover:bg-espresso-card hover:text-champagne">หน้าแรก</a>
+        <a href="#collections" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-cream-text hover:bg-espresso-card hover:text-champagne">คอลเลกชัน</a>
+        <a href="#specs" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-cream-text hover:bg-espresso-card hover:text-champagne">สเปกนาฬิกา</a>
+        <a href="#warranty" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-cream-text hover:bg-espresso-card hover:text-champagne">การรับประกัน</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl btn-gold-metallic font-semibold text-center mt-2">ติดต่อกลับ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         2. HERO SECTION (ส่วนเปิดตัว + นาฬิกา 3D เรือนเอก)
+    =========================================== -->
+    <section id="home" class="relative hero-studio-bg overflow-hidden py-14 sm:py-20 lg:py-24">
+      <!-- Subtle Golden Bokeh Lights -->
+      <div class="bokeh-orb w-56 h-56 -top-10 -left-10 opacity-60"></div>
+      <div class="bokeh-orb w-72 h-72 top-1/3 right-10 opacity-50"></div>
+      <div class="bokeh-orb w-40 h-40 bottom-10 left-1/3 opacity-40"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Column: Luxury Editorial Copy -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-rich/40 bg-espresso-card/80 text-champagne text-xs tracking-[0.2em] uppercase mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+              2026 Royal Heritage Collection
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+              <span class="text-gold-metallic">เหนือกาลเวลา</span><br>
+              <span class="text-cream-text">ในทุกวินาที</span>
+            </h1>
+
+            <p class="font-display italic text-xl sm:text-2xl text-champagne/90 mb-5">
+              More Than a Watch, It’s a Statement
+            </p>
+
+            <p class="text-taupe-muted text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+              รังสรรค์ด้วยความประณีตระดับมาสเตอร์พีซ ตัวเรือนโรสโกลด์และทองแชมเปญขัดเงา ผสานกลไกออโตเมติกความเที่ยงตรงสูง พร้อมกระจกแซฟไฟร์กันรอยขีดข่วนเพื่อความสง่างามที่อยู่คู่คุณตลอดไป
+            </p>
+
+            <!-- 3 Mini Feature Badges (Inspired by Royal Time Ad) -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-md mx-auto lg:mx-0 mb-9 py-4 border-y border-bronze-deep/35">
+              <div class="flex flex-col items-center lg:items-start">
+                <svg class="w-6 h-6 text-champagne mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 3h12l4 6-10 12L2 9l4-6z"/>
+                </svg>
+                <span class="text-[11px] sm:text-xs font-medium text-cream-text">SAPPHIRE</span>
+                <span class="text-[10px] text-taupe-muted">กระจกกันรอย</span>
+              </div>
+              <div class="flex flex-col items-center lg:items-start border-x border-bronze-deep/30 px-2">
+                <svg class="w-6 h-6 text-champagne mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3" stroke-width="1.6"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                </svg>
+                <span class="text-[11px] sm:text-xs font-medium text-cream-text">AUTOMATIC</span>
+                <span class="text-[10px] text-taupe-muted">กลไกออโตเมติก</span>
+              </div>
+              <div class="flex flex-col items-center lg:items-start pl-1">
+                <svg class="w-6 h-6 text-champagne mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 12l2 2 4-4"/>
+                </svg>
+                <span class="text-[11px] sm:text-xs font-medium text-cream-text">WATERPROOF</span>
+                <span class="text-[10px] text-taupe-muted">กันน้ำ 50-300M</span>
+              </div>
+            </div>
+
+            <!-- Hero CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#collections" class="w-full sm:w-auto px-8 py-4 rounded-xl btn-gold-metallic font-semibold text-base text-center">
+                ดูคอลเลกชันทั้งหมด
+              </a>
+              <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl btn-gold-outline font-medium text-base text-center">
+                ปรึกษาผู้เชี่ยวชาญ
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Hero Watch SVG with Real-Time Hands -->
+          <div class="lg:col-span-6 flex justify-center items-center relative">
+            <!-- Warm Golden Studio Pedestal Glow -->
+            <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-bronze-deep/30 via-gold-rich/20 to-champagne/10 blur-3xl"></div>
+
+            <div class="relative w-full max-w-[360px] sm:max-w-[410px]">
+              <svg id="hero-watch-svg" viewBox="0 0 360 440" class="w-full h-auto drop-shadow-[0_28px_40px_rgba(0,0,0,0.85)]" role="img" aria-label="CHRONO LAB Royal Heritage Chronograph 3D Watch">
+                <defs>
+                  <!-- Multi-stop Rose & Champagne Gold Metallic Gradients -->
+                  <linearGradient id="heroGoldBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff4d6"/>
+                    <stop offset="18%" stop-color="#f3d59b"/>
+                    <stop offset="45%" stop-color="#c99348"/>
+                    <stop offset="72%" stop-color="#8c5a2b"/>
+                    <stop offset="90%" stop-color="#e7be77"/>
+                    <stop offset="100%" stop-color="#6e441e"/>
+                  </linearGradient>
+
+                  <linearGradient id="heroGoldInner" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#5c3818"/>
+                    <stop offset="35%" stop-color="#d4a359"/>
+                    <stop offset="65%" stop-color="#f7dfa9"/>
+                    <stop offset="100%" stop-color="#7c4e24"/>
+                  </linearGradient>
+
+                  <linearGradient id="heroLugGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#734822"/>
+                    <stop offset="35%" stop-color="#f3d59b"/>
+                    <stop offset="60%" stop-color="#c99348"/>
+                    <stop offset="100%" stop-color="#523012"/>
+                  </linearGradient>
+
+                  <!-- Alligator Dark Espresso Leather Strap Gradient -->
+                  <linearGradient id="heroLeatherGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#1a0e08"/>
+                    <stop offset="22%" stop-color="#3a2013"/>
+                    <stop offset="50%" stop-color="#4e2c1a"/>
+                    <stop offset="78%" stop-color="#321b0f"/>
+                    <stop offset="100%" stop-color="#140a05"/>
+                  </linearGradient>
+
+                  <!-- Deep Espresso-Obsidian Sunburst Dial -->
+                  <radialGradient id="heroDialSunburst" cx="42%" cy="38%" r="65%">
+                    <stop offset="0%" stop-color="#362519"/>
+                    <stop offset="35%" stop-color="#1d130d"/>
+                    <stop offset="75%" stop-color="#100a06"/>
+                    <stop offset="100%" stop-color="#070402"/>
+                  </radialGradient>
+
+                  <!-- Subdial Recessed Radial Gradient -->
+                  <radialGradient id="heroSubdial" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#0e0906"/>
+                    <stop offset="78%" stop-color="#1b120c"/>
+                    <stop offset="100%" stop-color="#090503"/>
+                  </radialGradient>
+
+                  <!-- Sapphire Crystal Diagonal Glare -->
+                  <linearGradient id="sapphireGlare" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+                    <stop offset="30%" stop-color="#fff4d6" stop-opacity="0.06"/>
+                    <stop offset="48%" stop-color="#ffffff" stop-opacity="0.0"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/>
+                  </linearGradient>
+
+                  <!-- 3D Drop Shadows -->
+                  <filter id="caseShadow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.75"/>
+                  </filter>
+                  <filter id="handShadow" x="-25%" y="-25%" width="150%" height="150%">
+                    <feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.8"/>
+                  </filter>
+                </defs>
+
+                <!-- TOP ALLIGATOR LEATHER STRAP WITH STITCHING -->
+                <g>
+                  <path d="M126 12 L234 12 L242 122 L118 122 Z" fill="url(#heroLeatherGrad)" stroke="#24130a" stroke-width="1.5"/>
+                  <!-- Leather Scale Embossing -->
+                  <line x1="126" y1="36" x2="234" y2="36" stroke="#140a05" stroke-width="1.5" opacity="0.7"/>
+                  <line x1="124" y1="62" x2="236" y2="62" stroke="#140a05" stroke-width="1.5" opacity="0.7"/>
+                  <line x1="122" y1="88" x2="238" y2="88" stroke="#140a05" stroke-width="1.5" opacity="0.7"/>
+                  <!-- Gold Side Stitching -->
+                  <line x1="134" y1="18" x2="128" y2="106" stroke="#d4a359" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.75"/>
+                  <line x1="226" y1="18" x2="232" y2="106" stroke="#d4a359" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.75"/>
+                </g>
+
+                <!-- BOTTOM ALLIGATOR LEATHER STRAP WITH STITCHING -->
+                <g>
+                  <path d="M118 318 L242 318 L234 428 L126 428 Z" fill="url(#heroLeatherGrad)" stroke="#24130a" stroke-width="1.5"/>
+                  <line x1="122" y1="352" x2="238" y2="352" stroke="#140a05" stroke-width="1.5" opacity="0.7"/>
+                  <line x1="124" y1="378" x2="236" y2="378" stroke="#140a05" stroke-width="1.5" opacity="0.7"/>
+                  <line x1="126" y1="404" x2="234" y2="404" stroke="#140a05" stroke-width="1.5" opacity="0.7"/>
+                  <line x1="128" y1="334" x2="134" y2="422" stroke="#d4a359" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.75"/>
+                  <line x1="232" y1="334" x2="226" y2="422" stroke="#d4a359" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.75"/>
+                </g>
+
+                <!-- CURVED 3D METALLIC LUGS -->
+                <path d="M108 104 Q118 88 128 84 L128 130 L96 146 Z" fill="url(#heroLugGrad)"/>
+                <path d="M252 104 Q242 88 232 84 L232 130 L264 146 Z" fill="url(#heroLugGrad)"/>
+                <path d="M108 336 Q118 352 128 356 L128 310 L96 294 Z" fill="url(#heroLugGrad)"/>
+                <path d="M252 336 Q242 352 232 356 L232 310 L264 294 Z" fill="url(#heroLugGrad)"/>
+
+                <!-- CHRONOGRAPH PUSHERS & FLUTED CROWN -->
+                <!-- Top Pusher -->
+                <g transform="rotate(-32 180 220)">
+                  <rect x="304" y="211" width="16" height="18" rx="3" fill="url(#heroGoldBezel)" stroke="#5c3818" stroke-width="1"/>
+                </g>
+                <!-- Bottom Pusher -->
+                <g transform="rotate(32 180 220)">
+                  <rect x="304" y="211" width="16" height="18" rx="3" fill="url(#heroGoldBezel)" stroke="#5c3818" stroke-width="1"/>
+                </g>
+                <!-- Main Fluted Crown -->
+                <rect x="308" y="203" width="18" height="34" rx="4" fill="url(#heroGoldBezel)" stroke="#5c3818" stroke-width="1"/>
+                <line x1="312" y1="206" x2="312" y2="234" stroke="#5c3818" stroke-width="1.2"/>
+                <line x1="317" y1="206" x2="317" y2="234" stroke="#5c3818" stroke-width="1.2"/>
+                <line x1="322" y1="206" x2="322" y2="234" stroke="#5c3818" stroke-width="1.2"/>
+
+                <!-- OUTER STEPPED 3D ROSE/CHAMPAGNE GOLD CASE -->
+                <circle cx="180" cy="220" r="130" fill="url(#heroGoldBezel)" filter="url(#caseShadow)"/>
+                <circle cx="180" cy="220" r="122" fill="url(#heroGoldInner)"/>
+                <circle cx="180" cy="220" r="115" fill="#0c0704"/>
+
+                <!-- SUNBURST DIAL WITH INNER SHADOW -->
+                <circle cx="180" cy="220" r="112" fill="url(#heroDialSunburst)" stroke="#d4a359" stroke-width="1.2"/>
+
+                <!-- MINUTE TRACK RING -->
+                <circle cx="180" cy="220" r="105" fill="none" stroke="#d4a359" stroke-width="0.6" stroke-dasharray="1.5 4" opacity="0.7"/>
+
+                <!-- APPLIED 3D METALLIC GOLD HOUR INDICES -->
+                <g fill="url(#heroGoldBezel)">
+                  <!-- 12 o'clock double baton -->
+                  <polygon points="175,118 179,118 178,136 176,136"/>
+                  <polygon points="181,118 185,118 184,136 182,136"/>
+                  <!-- 6 o'clock -->
+                  <polygon points="177,304 183,304 182,322 178,322"/>
+                  <!-- 3 o'clock (shortened for date) -->
+                  <polygon points="274,217 284,217 284,223 274,223"/>
+                  <!-- 9 o'clock -->
+                  <polygon points="76,217 94,218 94,222 76,223"/>
+                  <!-- Angled indices (1,2,4,5,7,8,10,11) -->
+                  <rect x="178" y="118" width="4" height="16" rx="1" transform="rotate(30 180 220)"/>
+                  <rect x="178" y="118" width="4" height="16" rx="1" transform="rotate(60 180 220)"/>
+                  <rect x="178" y="118" width="4" height="16" rx="1" transform="rotate(120 180 220)"/>
+                  <rect x="178" y="118" width="4" height="16" rx="1" transform="rotate(150 180 220)"/>
+                  <rect x="178" y="118" width="4" height="16" rx="1" transform="rotate(210 180 220)"/>
+                  <rect x="178" y="118" width="4" height="16" rx="1" transform="rotate(240 180 220)"/>
+                  <rect x="178" y="118" width="4" height="16" rx="1" transform="rotate(300 180 220)"/>
+                  <rect x="178" y="118" width="4" height="16" rx="1" transform="rotate(330 180 220)"/>
+                </g>
+
+                <!-- CROWN LOGO & BRAND TEXT ON DIAL -->
+                <path d="M174 156 L172 149 L176 152 L180 147 L184 152 L188 149 L186 156 Z" fill="#f3d59b"/>
+                <text x="180" y="168" text-anchor="middle" fill="#f3d59b" font-family="Playfair Display, serif" font-size="10.5" font-weight="600" letter-spacing="2.2">CHRONO LAB</text>
+                <text x="180" y="294" text-anchor="middle" fill="#bfa993" font-family="Prompt, sans-serif" font-size="7.5" letter-spacing="2">AUTOMATIC</text>
+
+                <!-- DATE WINDOW AT 3 O'CLOCK -->
+                <rect x="247" y="211" width="21" height="18" rx="2" fill="#0b0704" stroke="#d4a359" stroke-width="1.2"/>
+                <text x="257.5" y="223.5" text-anchor="middle" fill="#f7efe2" font-family="Prompt, sans-serif" font-size="10" font-weight="600">28</text>
+
+                <!-- CHRONOGRAPH SUBDIALS WITH GOLD RINGS -->
+                <!-- Left Subdial (9 o'clock) -->
+                <circle cx="134" cy="220" r="22" fill="url(#heroSubdial)" stroke="#d4a359" stroke-width="1"/>
+                <circle cx="134" cy="220" r="18" fill="none" stroke="#8c5a2b" stroke-width="0.5" stroke-dasharray="1 3"/>
+                <line x1="134" y1="220" x2="134" y2="205" stroke="#f3d59b" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="134" cy="220" r="2.2" fill="#f3d59b"/>
+
+                <!-- Bottom Subdial (6 o'clock) -->
+                <circle cx="180" cy="262" r="20" fill="url(#heroSubdial)" stroke="#d4a359" stroke-width="1"/>
+                <circle cx="180" cy="262" r="16" fill="none" stroke="#8c5a2b" stroke-width="0.5" stroke-dasharray="1 3"/>
+                <line x1="180" y1="262" x2="191" y2="255" stroke="#f3d59b" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="180" cy="262" r="2.2" fill="#f3d59b"/>
+
+                <!-- DAUPHINE HANDS WITH 3D DROP SHADOW (Animated via JS) -->
+                <g filter="url(#handShadow)">
+                  <!-- Hour Hand -->
+                  <g id="hero-hour-hand" transform="rotate(305 180 220)">
+                    <polygon points="180,156 185,220 180,232 175,220" fill="url(#heroGoldBezel)"/>
+                    <polygon points="180,156 185,220 180,220" fill="#fff4d6" opacity="0.65"/>
+                  </g>
+                  <!-- Minute Hand -->
+                  <g id="hero-minute-hand" transform="rotate(62 180 220)">
+                    <polygon points="180,132 184,220 180,235 176,220" fill="url(#heroGoldBezel)"/>
+                    <polygon points="180,132 184,220 180,220" fill="#fff4d6" opacity="0.65"/>
+                  </g>
+                  <!-- Sweeping Second Hand -->
+                  <g id="hero-second-hand" transform="rotate(215 180 220)">
+                    <line x1="180" y1="248" x2="180" y2="124" stroke="#f3d59b" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="180" cy="242" r="2.8" fill="none" stroke="#f3d59b" stroke-width="1.2"/>
+                  </g>
+                </g>
+
+                <!-- CENTER CAP -->
+                <circle cx="180" cy="220" r="6" fill="url(#heroGoldBezel)" stroke="#5c3818" stroke-width="1"/>
+                <circle cx="180" cy="220" r="2.2" fill="#fff4d6"/>
+
+                <!-- SAPPHIRE CRYSTAL DIAGONAL GLARE REFLECTION -->
+                <path d="M98 144 A112 112 0 0 1 254 138 L108 296 A112 112 0 0 1 98 144 Z" fill="url(#sapphireGlare)" pointer-events="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. FEATURED COLLECTIONS & FILTER TABS (คอลเลกชันแนะนำ)
+    =========================================== -->
+    <section id="collections" class="py-16 sm:py-20 border-t border-bronze-deep/30 bg-espresso-mid/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-champagne text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-2">COLLECTIONS</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-cream-text mb-3">คอลเลกชันแนะนำ</h2>
+          <p class="text-taupe-muted text-sm sm:text-base">เลือกสไตล์ที่สะท้อนตัวตนของคุณ จากทั้งหมด 9 รุ่นพิเศษ</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+          <button type="button" data-filter="all" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all btn-gold-metallic">
+            ทั้งหมด (9 รุ่น)
+          </button>
+          <button type="button" data-filter="dress" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-espresso-card text-taupe-muted border border-bronze-deep/40 hover:border-gold-rich hover:text-champagne">
+            Dress Watch (3 รุ่น)
+          </button>
+          <button type="button" data-filter="diver" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-espresso-card text-taupe-muted border border-bronze-deep/40 hover:border-gold-rich hover:text-champagne">
+            Diver / Sport (3 รุ่น)
+          </button>
+          <button type="button" data-filter="minimal" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-espresso-card text-taupe-muted border border-bronze-deep/40 hover:border-gold-rich hover:text-champagne">
+            Minimalist (3 รุ่น)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Category 1: Dress Watch -->
+          <button type="button" data-filter="dress" class="category-card text-left p-6 rounded-2xl bg-espresso-card border border-bronze-deep/40 hover:border-gold-rich/80 transition-all group cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-espresso-dark border border-gold-rich/40 flex items-center justify-center text-champagne mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8" stroke-width="1.8"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l2.5 2.5"/>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-semibold text-cream-text group-hover:text-champagne transition-colors">Dress Watch</h3>
+              <span class="text-xs text-champagne bg-gold-rich/15 border border-gold-rich/30 px-2.5 py-0.5 rounded-full">3 รุ่น</span>
+            </div>
+            <p class="text-taupe-muted text-sm leading-relaxed">เรียบหรู เหมาะกับชุดทำงานและออกงาน เสริมบุคลิกภาพให้โดดเด่นอย่างมีระดับ</p>
+          </button>
+
+          <!-- Category 2: Diver / Sport -->
+          <button type="button" data-filter="diver" class="category-card text-left p-6 rounded-2xl bg-espresso-card border border-bronze-deep/40 hover:border-gold-rich/80 transition-all group cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-espresso-dark border border-gold-rich/40 flex items-center justify-center text-champagne mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/>
+                <circle cx="12" cy="12" r="4" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-semibold text-cream-text group-hover:text-champagne transition-colors">Diver / Sport</h3>
+              <span class="text-xs text-amber-200 bg-amber-600/20 border border-amber-500/30 px-2.5 py-0.5 rounded-full">3 รุ่น</span>
+            </div>
+            <p class="text-taupe-muted text-sm leading-relaxed">แข็งแกร่ง กันน้ำลึก ลุยได้ทุกกิจกรรม พร้อมขอบเบเซลเซรามิกและฟังก์ชันจับเวลา</p>
+          </button>
+
+          <!-- Category 3: Minimalist -->
+          <button type="button" data-filter="minimal" class="category-card text-left p-6 rounded-2xl bg-espresso-card border border-bronze-deep/40 hover:border-gold-rich/80 transition-all group cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-espresso-dark border border-gold-rich/40 flex items-center justify-center text-champagne mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" stroke-width="1.5"/>
+                <line x1="12" y1="12" x2="12" y2="7" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="12" y1="12" x2="16" y2="12" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-semibold text-cream-text group-hover:text-champagne transition-colors">Minimalist</h3>
+              <span class="text-xs text-stone-200 bg-stone-500/20 border border-stone-400/30 px-2.5 py-0.5 rounded-full">3 รุ่น</span>
+            </div>
+            <p class="text-taupe-muted text-sm leading-relaxed">ดีไซน์เรียบง่าย ใส่ได้ทุกวัน ตัวเรือนบางเฉียบ น้ำหนักเบา สวมใส่สบายตลอดวัน</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. EXPANDED PRODUCT GRID (9 รุ่นพิเศษ)
+    =========================================== -->
+    <section id="products" class="py-16 sm:py-24 bg-espresso-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-champagne text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-2">WATCH CATALOG</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-cream-text mb-3">คอลเลกชันนาฬิกาทั้งหมด</h2>
+          <p id="product-count-label" class="text-taupe-muted text-sm sm:text-base">แสดงนาฬิกาทั้งหมด 9 รุ่น จาก CHRONO LAB</p>
+        </div>
+
+        <!-- Dynamic 9-Watch Grid Container -->
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. TECHNICAL SPECIFICATIONS (ตารางสเปกแบบโต้ตอบได้)
+    =========================================== -->
+    <section id="specs" class="py-16 sm:py-24 bg-espresso-mid/80 border-y border-bronze-deep/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-champagne text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-2">TECHNICAL SPECIFICATIONS</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-cream-text mb-3">ระบบกลไกและสเปกนาฬิกา</h2>
+          <p class="text-taupe-muted text-sm sm:text-base">เลือกรุ่นที่ต้องการเพื่อตรวจสอบข้อมูลทางเทคนิคอย่างละเอียด</p>
+        </div>
+
+        <!-- Quick-Switch Dropdown for All 9 Models -->
+        <div class="max-w-md mx-auto mb-8">
+          <label for="spec-model-select" class="block text-xs text-taupe-muted mb-2 text-center">สลับดูสเปกรุ่นอื่นๆ (ทั้งหมด 9 รุ่น)</label>
+          <select id="spec-model-select" onchange="selectSpecModel(this.value, false)" class="w-full px-4 py-3.5 rounded-xl bg-espresso-card border border-gold-rich/60 text-cream-text text-sm font-medium focus:outline-none focus:border-champagne shadow-lg">
+            <optgroup label="Dress Watch (3 รุ่น)">
+              <option value="classic">Classic Heritage Chrono — ฿14,900</option>
+              <option value="sovereign">Royal Moonphase 41mm — ฿24,500</option>
+              <option value="royal">Guilloché Dress 39mm — ฿16,800</option>
+            </optgroup>
+            <optgroup label="Diver / Sport (3 รุ่น)">
+              <option value="ocean">Ocean Pro 200M — ฿18,500</option>
+              <option value="abyssal">Pepsi GMT 300M — ฿22,900</option>
+              <option value="apex">Racing Chrono Titanium — ฿21,400</option>
+            </optgroup>
+            <optgroup label="Minimalist (3 รุ่น)">
+              <option value="urban">Urban Minimal 38mm — ฿6,900</option>
+              <option value="nordic">Champagne Mesh 40mm — ฿8,500</option>
+              <option value="eclipse">Midnight Slim 39mm — ฿9,200</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Spec Panel with Large 3D SVG Preview -->
+        <div class="rounded-2xl bg-espresso-card border border-bronze-deep/50 p-6 sm:p-10 shadow-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+            <!-- Left: Live 3D Watch SVG Preview -->
+            <div class="flex flex-col items-center justify-center p-6 rounded-2xl card-studio-bg border border-bronze-deep/40">
+              <div id="spec-svg-preview" class="w-52 h-56 flex items-center justify-center">
+                <!-- Dynamic 3D SVG injected here -->
+              </div>
+              <p id="spec-highlight" class="text-xs text-taupe-muted text-center mt-3"></p>
+            </div>
+
+            <!-- Right: Detailed Spec Table -->
+            <div class="lg:col-span-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-bronze-deep/40">
+                <div>
+                  <span id="spec-badge" class="inline-block px-3 py-1 rounded-full bg-gold-rich/15 border border-gold-rich/40 text-champagne text-xs font-medium mb-2">Dress Watch</span>
+                  <h3 id="spec-title" class="text-2xl sm:text-3xl font-bold text-cream-text">Classic Heritage Chrono</h3>
+                </div>
+                <div class="text-left sm:text-right">
+                  <p class="text-xs text-taupe-muted">ราคาจำหน่าย</p>
+                  <p id="spec-price" class="text-3xl font-bold text-gold-metallic">฿14,900</p>
+                </div>
+              </div>
+
+              <!-- Specification Table -->
+              <div class="divide-y divide-bronze-deep/30 text-sm sm:text-base">
+                <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                  <div class="text-taupe-muted font-medium">กลไก (Movement)</div>
+                  <div id="spec-movement" class="sm:col-span-2 text-cream-text"></div>
+                </div>
+                <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                  <div class="text-taupe-muted font-medium">ขนาดหน้าปัด (Case Size)</div>
+                  <div id="spec-size" class="sm:col-span-2 text-cream-text"></div>
+                </div>
+                <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                  <div class="text-taupe-muted font-medium">วัสดุตัวเรือน</div>
+                  <div id="spec-material" class="sm:col-span-2 text-cream-text"></div>
+                </div>
+                <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                  <div class="text-taupe-muted font-medium">กระจก</div>
+                  <div id="spec-glass" class="sm:col-span-2 text-cream-text"></div>
+                </div>
+                <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                  <div class="text-taupe-muted font-medium">การกันน้ำ</div>
+                  <div id="spec-water" class="sm:col-span-2 text-cream-text"></div>
+                </div>
+                <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                  <div class="text-taupe-muted font-medium">สายนาฬิกา (Strap)</div>
+                  <div id="spec-strap" class="sm:col-span-2 text-cream-text"></div>
+                </div>
+              </div>
+
+              <!-- Action Button to Callback Footer -->
+              <div class="mt-7 pt-5 border-t border-bronze-deep/40 flex justify-end">
+                <button type="button" id="spec-inquire-btn" onclick="inquireCurrentWatch()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl btn-gold-metallic font-semibold">
+                  สนใจรุ่นนี้ ให้เจ้าหน้าที่ติดต่อกลับ
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. TRUST BADGES / WHY CHOOSE US (จุดเด่นและการรับประกัน)
+    =========================================== -->
+    <section id="warranty" class="py-16 sm:py-24 bg-espresso-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-champagne text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-2">WHY CHRONO LAB</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-cream-text mb-3">จุดเด่นและการรับประกัน</h2>
+          <p class="text-taupe-muted text-sm sm:text-base">มาตรฐานการดูแลระดับพรีเมียม เพื่อให้คุณมั่นใจในทุกการสวมใส่</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Trust 1 -->
+          <div class="p-6 rounded-2xl bg-espresso-card border border-bronze-deep/40 hover:border-gold-rich/60 transition-colors text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-rich/10 border border-gold-rich/35 flex items-center justify-center text-champagne mb-5">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-cream-text mb-2">รับประกันตัวเครื่อง 2 ปีเต็ม</h3>
+            <p class="text-taupe-muted text-sm">ดูแลซ่อมบำรุงกลไกโดยช่างผู้ชำนาญการ พร้อมใบรับประกันอย่างเป็นทางการ</p>
+          </div>
+
+          <!-- Trust 2 -->
+          <div class="p-6 rounded-2xl bg-espresso-card border border-bronze-deep/40 hover:border-gold-rich/60 transition-colors text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-rich/10 border border-gold-rich/35 flex items-center justify-center text-champagne mb-5">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-cream-text mb-2">จัดส่งฟรีพร้อมกล่องไม้สุดหรู</h3>
+            <p class="text-taupe-muted text-sm">แพ็กเกจกล่องไม้วอลนัทพรีเมียมพร้อมหมอนรองนาฬิกา จัดส่งด่วนฟรีทั่วประเทศ</p>
+          </div>
+
+          <!-- Trust 3 -->
+          <div class="p-6 rounded-2xl bg-espresso-card border border-bronze-deep/40 hover:border-gold-rich/60 transition-colors text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-rich/10 border border-gold-rich/35 flex items-center justify-center text-champagne mb-5">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-cream-text mb-2">ผ่อนชำระ 0% นานสูงสุด 10 เดือน</h3>
+            <p class="text-taupe-muted text-sm">รองรับบัตรเครดิตชั้นนำทุกธนาคาร เป็นเจ้าของนาฬิกาในฝันได้ง่ายขึ้น</p>
+          </div>
+
+          <!-- Trust 4 -->
+          <div class="p-6 rounded-2xl bg-espresso-card border border-bronze-deep/40 hover:border-gold-rich/60 transition-colors text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-rich/10 border border-gold-rich/35 flex items-center justify-center text-champagne mb-5">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-cream-text mb-2">บริการปรับสายฟรีตลอดอายุการใช้งาน</h3>
+            <p class="text-taupe-muted text-sm">ตัดข้อสาย ปรับขนาด หรือทำความสะอาดตัวเรือนฟรี ไม่มีค่าใช้จ่ายเพิ่มเติม</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       7. CALLBACK FOOTER (ส่วนท้าย - ช่องทางติดต่อกลับหาลูกค้า)
+  =========================================== -->
+  <footer id="contact" class="bg-[#090503] border-t border-bronze-deep/40 pt-16 sm:pt-20 pb-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <!-- Left Column: Callback Info -->
+        <div>
+          <p class="text-champagne text-xs font-semibold tracking-[0.25em] uppercase mb-3">PERSONAL CONCIERGE</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-gold-metallic leading-snug mb-4">
+            ให้ผู้เชี่ยวชาญช่วยเลือกนาฬิกาที่ใช่สำหรับคุณ
+          </h2>
+          <p class="text-taupe-muted text-sm sm:text-base leading-relaxed mb-6">
+            ฝากเบอร์โทรหรือ Line ID ไว้ ทีมงาน CHRONO LAB จะติดต่อกลับภายใน 30 นาที (เวลาทำการ 10:00 - 20:00 น.)
+          </p>
+          <div class="flex items-center gap-3 text-xs sm:text-sm text-cream-text/80">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span>มีเจ้าหน้าที่พร้อมให้คำปรึกษาทุกวัน</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Callback Form -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-espresso-card border border-bronze-deep/50 shadow-2xl">
+          <form id="callback-form" class="space-y-4">
+            <div>
+              <label for="customer-name" class="block text-xs font-medium text-champagne/90 mb-1.5">ชื่อของคุณ *</label>
+              <input type="text" id="customer-name" name="name" required placeholder="กรอกชื่อ-นามสกุล หรือชื่อเล่น" class="w-full px-4 py-3 rounded-xl bg-espresso-dark border border-bronze-deep/50 text-cream-text placeholder-taupe-muted/50 text-sm focus:outline-none focus:border-champagne transition-colors">
+            </div>
+
+            <div>
+              <label for="customer-contact" class="block text-xs font-medium text-champagne/90 mb-1.5">เบอร์โทรศัพท์ หรือ Line ID *</label>
+              <input type="text" id="customer-contact" name="contact" required placeholder="เช่น 08X-XXX-XXXX หรือ @lineid" class="w-full px-4 py-3 rounded-xl bg-espresso-dark border border-bronze-deep/50 text-cream-text placeholder-taupe-muted/50 text-sm focus:outline-none focus:border-champagne transition-colors">
+            </div>
+
+            <div>
+              <label for="watch-interest" class="block text-xs font-medium text-champagne/90 mb-1.5">รุ่นที่สนใจ (ไม่บังคับ)</label>
+              <select id="watch-interest" name="interest" class="w-full px-4 py-3 rounded-xl bg-espresso-dark border border-bronze-deep/50 text-cream-text text-sm focus:outline-none focus:border-champagne transition-colors">
+                <option value="">เลือกรุ่นที่สนใจ (ไม่บังคับ)</option>
+                <optgroup label="Dress Watch">
+                  <option value="Classic Heritage Chrono">Classic Heritage Chrono (฿14,900)</option>
+                  <option value="Royal Moonphase 41mm">Royal Moonphase 41mm (฿24,500)</option>
+                  <option value="Guilloché Dress 39mm">Guilloché Dress 39mm (฿16,800)</option>
+                </optgroup>
+                <optgroup label="Diver / Sport">
+                  <option value="Ocean Pro 200M">Ocean Pro 200M (฿18,500)</option>
+                  <option value="Pepsi GMT 300M">Pepsi GMT 300M (฿22,900)</option>
+                  <option value="Racing Chrono Titanium">Racing Chrono Titanium (฿21,400)</option>
+                </optgroup>
+                <optgroup label="Minimalist">
+                  <option value="Urban Minimal 38mm">Urban Minimal 38mm (฿6,900)</option>
+                  <option value="Champagne Mesh 40mm">Champagne Mesh 40mm (฿8,500)</option>
+                  <option value="Midnight Slim 39mm">Midnight Slim 39mm (฿9,200)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl btn-gold-metallic font-bold text-base">
+              ให้เจ้าหน้าที่ติดต่อกลับ
+            </button>
+          </form>
+
+          <!-- Confirmation Message Box (Hidden by default) -->
+          <div id="callback-success" class="hidden mt-4 p-5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-sm leading-relaxed">
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <p id="success-message-text" class="font-medium"></p>
+                <button type="button" id="reset-form-btn" class="mt-3 text-xs text-champagne hover:underline">ส่งข้อมูลเพิ่มเติม</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="mt-14 pt-8 border-t border-bronze-deep/30 text-center text-taupe-muted/70 text-xs sm:text-sm">
+        &copy; 2026 CHRONO LAB. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT: REAL-TIME CLOCK, 3D SVG GENERATOR & INTERACTIONS
+  =========================================== -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Real-Time Hero Watch Clock Animation
+    function updateHeroWatchHands() {
+      const now = new Date();
+      const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+      const minutes = now.getMinutes() + seconds / 60;
+      const hours = (now.getHours() % 12) + minutes / 60;
+
+      const secDeg = seconds * 6;
+      const minDeg = minutes * 6;
+      const hourDeg = hours * 30;
+
+      const hourEl = document.getElementById('hero-hour-hand');
+      const minEl = document.getElementById('hero-minute-hand');
+      const secEl = document.getElementById('hero-second-hand');
+
+      if (hourEl && minEl && secEl) {
+        hourEl.setAttribute('transform', `rotate(${hourDeg} 180 220)`);
+        minEl.setAttribute('transform', `rotate(${minDeg} 180 220)`);
+        secEl.setAttribute('transform', `rotate(${secDeg} 180 220)`);
+      }
+      requestAnimationFrame(updateHeroWatchHands);
+    }
+    requestAnimationFrame(updateHeroWatchHands);
+
+    // 3. 3D SVG Watch Factory (Unique Multi-Stop Gradients, Sunburst, Shadows & Glare per Model)
+    function create3DWatchSVG(cfg) {
+      const uid = cfg.id;
+      const strapMarkup = cfg.strapType === 'leather' ? `
+        <!-- 3D Alligator Leather Strap with Stitching -->
+        <path d="M72 8 L128 8 L132 62 L68 62 Z" fill="url(#strap-${uid})" stroke="#120905" stroke-width="1"/>
+        <line x1="72" y1="24" x2="128" y2="24" stroke="#0d0603" stroke-width="1" opacity="0.65"/>
+        <line x1="70" y1="40" x2="130" y2="40" stroke="#0d0603" stroke-width="1" opacity="0.65"/>
+        <line x1="77" y1="12" x2="74" y2="54" stroke="${cfg.stitchColor}" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
+        <line x1="123" y1="12" x2="126" y2="54" stroke="${cfg.stitchColor}" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
+        <path d="M68 158 L132 158 L128 212 L72 212 Z" fill="url(#strap-${uid})" stroke="#120905" stroke-width="1"/>
+        <line x1="70" y1="178" x2="130" y2="178" stroke="#0d0603" stroke-width="1" opacity="0.65"/>
+        <line x1="72" y1="194" x2="128" y2="194" stroke="#0d0603" stroke-width="1" opacity="0.65"/>
+        <line x1="74" y1="166" x2="77" y2="208" stroke="${cfg.stitchColor}" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
+        <line x1="126" y1="166" x2="123" y2="208" stroke="${cfg.stitchColor}" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
+      ` : cfg.strapType === 'twotone' ? `
+        <!-- 3D Two-Tone Steel & Gold Bracelet -->
+        <rect x="70" y="6" width="60" height="56" rx="2" fill="url(#steel-${uid})"/>
+        <rect x="88" y="6" width="24" height="56" fill="url(#bezel-${uid})"/>
+        <line x1="70" y1="20" x2="130" y2="20" stroke="#18100b" stroke-width="1.5"/>
+        <line x1="70" y1="34" x2="130" y2="34" stroke="#18100b" stroke-width="1.5"/>
+        <line x1="70" y1="48" x2="130" y2="48" stroke="#18100b" stroke-width="1.5"/>
+        <rect x="70" y="158" width="60" height="56" rx="2" fill="url(#steel-${uid})"/>
+        <rect x="88" y="158" width="24" height="56" fill="url(#bezel-${uid})"/>
+        <line x1="70" y1="172" x2="130" y2="172" stroke="#18100b" stroke-width="1.5"/>
+        <line x1="70" y1="186" x2="130" y2="186" stroke="#18100b" stroke-width="1.5"/>
+        <line x1="70" y1="200" x2="130" y2="200" stroke="#18100b" stroke-width="1.5"/>
+      ` : cfg.strapType === 'mesh' ? `
+        <!-- 3D Milanese Mesh Strap -->
+        <rect x="74" y="8" width="52" height="54" rx="3" fill="url(#strap-${uid})"/>
+        <rect x="74" y="158" width="52" height="54" rx="3" fill="url(#strap-${uid})"/>
+        <g stroke="#18100b" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55">
+          <line x1="74" y1="16" x2="126" y2="16"/><line x1="74" y1="24" x2="126" y2="24"/>
+          <line x1="74" y1="32" x2="126" y2="32"/><line x1="74" y1="40" x2="126" y2="40"/>
+          <line x1="74" y1="48" x2="126" y2="48"/>
+          <line x1="74" y1="172" x2="126" y2="172"/><line x1="74" y1="180" x2="126" y2="180"/>
+          <line x1="74" y1="188" x2="126" y2="188"/><line x1="74" y1="196" x2="126" y2="196"/>
+          <line x1="74" y1="204" x2="126" y2="204"/>
+        </g>
+      ` : `
+        <!-- 3D Brushed Steel / Sport Bracelet -->
+        <rect x="70" y="6" width="60" height="56" rx="2" fill="url(#strap-${uid})"/>
+        <line x1="70" y1="22" x2="130" y2="22" stroke="#0e0906" stroke-width="1.5"/>
+        <line x1="70" y1="38" x2="130" y2="38" stroke="#0e0906" stroke-width="1.5"/>
+        <rect x="70" y="158" width="60" height="56" rx="2" fill="url(#strap-${uid})"/>
+        <line x1="70" y1="182" x2="130" y2="182" stroke="#0e0906" stroke-width="1.5"/>
+        <line x1="70" y1="198" x2="130" y2="198" stroke="#0e0906" stroke-width="1.5"/>
+      `;
+
+      return `
+        <svg viewBox="0 0 200 220" class="w-44 h-48 drop-shadow-[0_14px_20px_rgba(0,0,0,0.75)]" aria-label="${cfg.name}">
+          <defs>
+            <linearGradient id="bezel-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${cfg.bezelStops[0]}"/>
+              <stop offset="45%" stop-color="${cfg.bezelStops[1]}"/>
+              <stop offset="100%" stop-color="${cfg.bezelStops[2]}"/>
+            </linearGradient>
+            <linearGradient id="steel-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#475569"/>
+              <stop offset="35%" stop-color="#cbd5e1"/>
+              <stop offset="65%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="strap-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="${cfg.strapStops[0]}"/>
+              <stop offset="50%" stop-color="${cfg.strapStops[1]}"/>
+              <stop offset="100%" stop-color="${cfg.strapStops[2]}"/>
+            </linearGradient>
+            <radialGradient id="dial-${uid}" cx="42%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="${cfg.dialStops[0]}"/>
+              <stop offset="65%" stop-color="${cfg.dialStops[1]}"/>
+              <stop offset="100%" stop-color="${cfg.dialStops[2]}"/>
+            </radialGradient>
+            <linearGradient id="glare-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+              <stop offset="38%" stop-color="#fff4d6" stop-opacity="0.04"/>
+              <stop offset="52%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="sh-${uid}" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.7"/>
+            </filter>
+          </defs>
+
+          ${strapMarkup}
+
+          <!-- 3D Lugs -->
+          <path d="M62 56 L72 48 L72 72 L56 78 Z" fill="url(#bezel-${uid})"/>
+          <path d="M138 56 L128 48 L128 72 L144 78 Z" fill="url(#bezel-${uid})"/>
+          <path d="M62 164 L72 172 L72 148 L56 142 Z" fill="url(#bezel-${uid})"/>
+          <path d="M138 164 L128 172 L128 148 L144 142 Z" fill="url(#bezel-${uid})"/>
+
+          <!-- Crown & Optional Pushers -->
+          ${cfg.hasPushers ? `
+            <rect x="155" y="75" width="9" height="10" rx="2" fill="url(#bezel-${uid})" transform="rotate(30 155 75)"/>
+            <rect x="155" y="135" width="9" height="10" rx="2" fill="url(#bezel-${uid})" transform="rotate(-30 155 135)"/>
+          ` : ''}
+          <rect x="160" y="102" width="10" height="16" rx="2.5" fill="url(#bezel-${uid})" stroke="#2a180c" stroke-width="0.8"/>
+
+          <!-- 3D Case & Bezel -->
+          <circle cx="100" cy="110" r="63" fill="url(#bezel-${uid})"/>
+          ${cfg.pepsiBezel ? `
+            <path d="M41 110 A59 59 0 0 1 159 110 Z" fill="#1d4ed8"/>
+            <path d="M41 110 A59 59 0 0 0 159 110 Z" fill="#991b1b"/>
+            <circle cx="100" cy="110" r="48" fill="url(#dial-${uid})" stroke="#d4a359" stroke-width="0.8"/>
+          ` : cfg.diverBezel ? `
+            <circle cx="100" cy="110" r="59" fill="#120c08" stroke="#3a281d" stroke-width="1.5"/>
+            <polygon points="100,53 96,60 104,60" fill="#f3d59b"/>
+            <circle cx="100" cy="110" r="48" fill="url(#dial-${uid})" stroke="#d4a359" stroke-width="0.8"/>
+          ` : `
+            <circle cx="100" cy="110" r="57" fill="#140c07"/>
+            <circle cx="100" cy="110" r="55" fill="url(#dial-${uid})" stroke="${cfg.accentColor}" stroke-width="0.8"/>
+          `}
+
+          <!-- Dial Complications / Subdials -->
+          ${cfg.extraDial || ''}
+
+          <!-- Applied Metallic Indices -->
+          <g fill="${cfg.accentColor}">
+            <rect x="98.5" y="61" width="3" height="8" rx="0.5"/>
+            <rect x="98.5" y="151" width="3" height="8" rx="0.5"/>
+            <rect x="51" y="108.5" width="8" height="3" rx="0.5"/>
+            <rect x="141" y="108.5" width="8" height="3" rx="0.5"/>
+            <circle cx="123" cy="70" r="1.4"/><circle cx="140" cy="87" r="1.4"/>
+            <circle cx="140" cy="133" r="1.4"/><circle cx="123" cy="150" r="1.4"/>
+            <circle cx="77" cy="150" r="1.4"/><circle cx="60" cy="133" r="1.4"/>
+            <circle cx="60" cy="87" r="1.4"/><circle cx="77" cy="70" r="1.4"/>
+          </g>
+
+          <!-- Dauphine Hands with Drop Shadow -->
+          <g filter="url(#sh-${uid})">
+            <polygon points="100,110 78,94 82,90 100,106" fill="${cfg.handColor}"/>
+            <polygon points="100,110 129,85 127,82 99,107" fill="${cfg.handColor}"/>
+            <line x1="100" y1="120" x2="100" y2="66" stroke="${cfg.secColor}" stroke-width="1.2"/>
+          </g>
+          <circle cx="100" cy="110" r="3.2" fill="${cfg.accentColor}"/>
+
+          <!-- Sapphire Crystal Glare -->
+          <path d="M58 72 A55 55 0 0 1 138 69 L65 148 A55 55 0 0 1 58 72 Z" fill="url(#glare-${uid})" pointer-events="none"/>
+        </svg>
+      `;
+    }
+
+    // 4. Complete 9-Watch Catalog Data
+    const watchCatalog = {
+      // --- DRESS WATCH (3 Models) ---
+      classic: {
+        id: 'classic',
+        name: 'Classic Heritage Chrono',
+        category: 'dress',
+        badge: 'Dress Watch',
+        badgeClass: 'bg-gold-rich/15 border-gold-rich/50 text-champagne',
+        highlight: 'ตัวเรือนโรสโกลด์ / โครโนกราฟ / สายหนังจระเข้',
+        price: '฿14,900',
+        movement: 'Japan Automatic Chronograph (สำรองพลังงาน 42 ชม.)',
+        size: '40 มม.',
+        material: 'Stainless Steel 316L เคลือบ Rose Gold 18K ขัดเงา',
+        glass: 'Sapphire Crystal เคลือบกันแสงสะท้อน',
+        water: '5 ATM (50 เมตร)',
+        strap: 'สายหนังจระเข้แท้สีน้ำตาลเอสเปรสโซ่ เย็บด้ายทอง',
+        svg: create3DWatchSVG({
+          id: 'classic', name: 'Classic Heritage Chrono', strapType: 'leather', hasPushers: true,
+          bezelStops: ['#fff2cc', '#d4a359', '#7a4b21'], strapStops: ['#1c0f08', '#4a2917', '#140a05'],
+          stitchColor: '#d4a359', dialStops: ['#332216', '#1a110b', '#0a0604'],
+          accentColor: '#f3d59b', handColor: '#f7efe2', secColor: '#d4a359',
+          extraDial: `
+            <circle cx="78" cy="110" r="11" fill="#120b07" stroke="#d4a359" stroke-width="0.7"/>
+            <line x1="78" y1="110" x2="78" y2="102" stroke="#f3d59b" stroke-width="1"/>
+            <circle cx="100" cy="132" r="10" fill="#120b07" stroke="#d4a359" stroke-width="0.7"/>
+            <line x1="100" y1="132" x2="106" y2="128" stroke="#f3d59b" stroke-width="1"/>
+          `
+        })
+      },
+      sovereign: {
+        id: 'sovereign',
+        name: 'Royal Moonphase 41mm',
+        category: 'dress',
+        badge: 'Dress Watch',
+        badgeClass: 'bg-gold-rich/15 border-gold-rich/50 text-champagne',
+        highlight: 'แสดงข้างขึ้นข้างแรม / หน้าปัด Sunburst น้ำตาลเข้ม',
+        price: '฿24,500',
+        movement: 'Japan Automatic Moonphase (สำรองพลังงาน 42 ชม.)',
+        size: '41 มม.',
+        material: 'Stainless Steel 316L เคลือบ Champagne Gold 18K',
+        glass: 'Domed Sapphire Crystal เคลือบกันแสงสะท้อน',
+        water: '5 ATM (50 เมตร)',
+        strap: 'สายหนังลูกวัวแท้สีน้ำตาลเข้ม พร้อมตัวล็อกบานพับ',
+        svg: create3DWatchSVG({
+          id: 'sovereign', name: 'Royal Moonphase 41mm', strapType: 'leather',
+          bezelStops: ['#fff5d6', '#e0b36a', '#8c5a2b'], strapStops: ['#26140b', '#522e1b', '#1a0d07'],
+          stitchColor: '#f3d59b', dialStops: ['#3d271a', '#1e120b', '#0d0704'],
+          accentColor: '#f3d59b', handColor: '#fae4b8', secColor: '#d4a359',
+          extraDial: `
+            <path d="M84 134 A16 16 0 0 1 116 134 Z" fill="#0c0806" stroke="#d4a359" stroke-width="0.8"/>
+            <circle cx="100" cy="127" r="4.5" fill="#f3d59b"/>
+            <circle cx="91" cy="129" r="0.8" fill="#fff"/>
+            <circle cx="109" cy="128" r="0.8" fill="#fff"/>
+          `
+        })
+      },
+      royal: {
+        id: 'royal',
+        name: 'Guilloché Dress 39mm',
+        category: 'dress',
+        badge: 'Dress Watch',
+        badgeClass: 'bg-gold-rich/15 border-gold-rich/50 text-champagne',
+        highlight: 'หน้าปัดครีมแกะลายกิโยเช่ / ตัวเรือนสองกษัตริย์',
+        price: '฿16,800',
+        movement: 'Japan Automatic Cal.9015 (บางพิเศษ 28,800 vph)',
+        size: '39 มม.',
+        material: 'Stainless Steel 316L ผสานขอบทอง 18K',
+        glass: 'Sapphire Crystal เคลือบกันแสงสะท้อนสองด้าน',
+        water: '5 ATM (50 เมตร)',
+        strap: 'สายสแตนเลสสตีลสองกษัตริย์ (Two-Tone Gold & Steel)',
+        svg: create3DWatchSVG({
+          id: 'royal', name: 'Guilloché Dress 39mm', strapType: 'twotone',
+          bezelStops: ['#fff4d6', '#d4a359', '#8c5a2b'], strapStops: ['#475569', '#cbd5e1', '#334155'],
+          dialStops: ['#fffaf0', '#efe2cd', '#d8c3a5'],
+          accentColor: '#9a682c', handColor: '#2a1a0e', secColor: '#b8843f',
+          extraDial: `
+            <circle cx="100" cy="110" r="38" fill="none" stroke="#c5a67c" stroke-width="0.6" stroke-dasharray="2 2"/>
+            <circle cx="100" cy="110" r="24" fill="none" stroke="#c5a67c" stroke-width="0.6" stroke-dasharray="2 2"/>
+          `
+        })
+      },
+
+      // --- DIVER / SPORT (3 Models) ---
+      ocean: {
+        id: 'ocean',
+        name: 'Ocean Pro 200M',
+        category: 'diver',
+        badge: 'Diver / Sport',
+        badgeClass: 'bg-amber-600/20 border-amber-500/40 text-amber-200',
+        highlight: 'กันน้ำ 200 เมตร / สายสองกษัตริย์ / ขอบเซรามิก',
+        price: '฿18,500',
+        movement: 'Japan Automatic (สำรองพลังงาน 41 ชม., ขึ้นลานด้วยมือได้)',
+        size: '42 มม.',
+        material: 'Stainless Steel 316L พร้อมขอบเบเซลเซรามิกสีดำทอง',
+        glass: 'Sapphire Crystal หนาพิเศษ เคลือบกันแสงสะท้อน',
+        water: '20 ATM (200 เมตร) รองรับการดำน้ำ',
+        strap: 'สายสแตนเลสสตีลสองกษัตริย์ข้อตัน พร้อมระบบขยายสาย',
+        svg: create3DWatchSVG({
+          id: 'ocean', name: 'Ocean Pro 200M', strapType: 'twotone', diverBezel: true,
+          bezelStops: ['#fff2cc', '#d4a359', '#7c4e24'], strapStops: ['#475569', '#cbd5e1', '#334155'],
+          dialStops: ['#291d15', '#140d09', '#080503'],
+          accentColor: '#f3d59b', handColor: '#f7efe2', secColor: '#d4a359'
+        })
+      },
+      abyssal: {
+        id: 'abyssal',
+        name: 'Pepsi GMT 300M',
+        category: 'diver',
+        badge: 'Diver / Sport',
+        badgeClass: 'bg-amber-600/20 border-amber-500/40 text-amber-200',
+        highlight: 'บอกเวลา 2 ไทม์โซน / ขอบเป๊ปซี่น้ำเงิน-แดง',
+        price: '฿22,900',
+        movement: 'Japan Automatic GMT (บอกเวลา 2 ไทม์โซนอิสระ)',
+        size: '42 มม.',
+        material: 'Stainless Steel 316L ขอบเบเซลเซรามิกน้ำเงิน-แดง 24 ชม.',
+        glass: 'Sapphire Crystal พร้อมเลนส์ขยายวันที่ (Cyclops)',
+        water: '30 ATM (300 เมตร) ระดับมืออาชีพ',
+        strap: 'สายสแตนเลสสตีล 316L ขัดด้านสลับเงา',
+        svg: create3DWatchSVG({
+          id: 'abyssal', name: 'Pepsi GMT 300M', strapType: 'steel', pepsiBezel: true,
+          bezelStops: ['#e2e8f0', '#94a3b8', '#475569'], strapStops: ['#475569', '#cbd5e1', '#334155'],
+          dialStops: ['#1e1a18', '#0f0c0a', '#050403'],
+          accentColor: '#f7efe2', handColor: '#ffffff', secColor: '#ef4444',
+          extraDial: `<line x1="100" y1="110" x2="72" y2="132" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>`
+        })
+      },
+      apex: {
+        id: 'apex',
+        name: 'Racing Chrono Titanium',
+        category: 'diver',
+        badge: 'Diver / Sport',
+        badgeClass: 'bg-amber-600/20 border-amber-500/40 text-amber-200',
+        highlight: 'จับเวลาโครโนกราฟ 3 วง / ตัวเรือนไทเทเนียมน้ำหนักเบา',
+        price: '฿21,400',
+        movement: 'Meca-Quartz Chronograph (เข็มจับเวลาเดินเรียบ 1/5 วินาที)',
+        size: '41.5 มม.',
+        material: 'Grade 5 Titanium เคลือบขอบบรอนซ์ ทนทานต่อการกัดกร่อน',
+        glass: 'Sapphire Crystal เคลือบกันรอยนิ้วมือและแสงสะท้อน',
+        water: '10 ATM (100 เมตร)',
+        strap: 'สายหนังสปอร์ตสีดำเข้ม เย็บด้ายสีทองแชมเปญ',
+        svg: create3DWatchSVG({
+          id: 'apex', name: 'Racing Chrono Titanium', strapType: 'leather', hasPushers: true,
+          bezelStops: ['#e5c590', '#9c7344', '#4d361d'], strapStops: ['#141211', '#2b2623', '#0e0c0b'],
+          stitchColor: '#d4a359', dialStops: ['#29221d', '#14100d', '#090706'],
+          accentColor: '#f3d59b', handColor: '#f7efe2', secColor: '#dc2626',
+          extraDial: `
+            <circle cx="77" cy="110" r="11" fill="#0e0906" stroke="#b8843f" stroke-width="0.7"/>
+            <circle cx="123" cy="110" r="11" fill="#0e0906" stroke="#b8843f" stroke-width="0.7"/>
+            <circle cx="100" cy="133" r="11" fill="#0e0906" stroke="#b8843f" stroke-width="0.7"/>
+          `
+        })
+      },
+
+      // --- MINIMALIST (3 Models) ---
+      urban: {
+        id: 'urban',
+        name: 'Urban Minimal 38mm',
+        category: 'minimal',
+        badge: 'Minimalist',
+        badgeClass: 'bg-stone-500/20 border-stone-400/40 text-stone-200',
+        highlight: 'ตัวเรือนบางเฉียบ 7mm / สายหนังอิตาลีสีดำ',
+        price: '฿6,900',
+        movement: 'High-Precision Japan Quartz (แบตเตอรี่อายุการใช้งาน 3 ปี)',
+        size: '38 มม. (ตัวเรือนบางพิเศษ 7 มม.)',
+        material: 'Stainless Steel 316L เคลือบสีทองแชมเปญด้าน',
+        glass: 'Sapphire Crystal กันรอยขีดข่วน',
+        water: '3 ATM (30 เมตร)',
+        strap: 'สายหนังอิตาลีแท้สีดำเนื้อนุ่ม',
+        svg: create3DWatchSVG({
+          id: 'urban', name: 'Urban Minimal 38mm', strapType: 'leather',
+          bezelStops: ['#fae4b8', '#c9974c', '#7c5321'], strapStops: ['#141210', '#292420', '#0c0a09'],
+          stitchColor: '#665749', dialStops: ['#241b15', '#140e0a', '#0a0705'],
+          accentColor: '#f3d59b', handColor: '#f3d59b', secColor: '#b8843f'
+        })
+      },
+      nordic: {
+        id: 'nordic',
+        name: 'Champagne Mesh 40mm',
+        category: 'minimal',
+        badge: 'Minimalist',
+        badgeClass: 'bg-stone-500/20 border-stone-400/40 text-stone-200',
+        highlight: 'สายถักทองแชมเปญ / หน้าปัด Sunburst น้ำตาลอ่อน',
+        price: '฿8,500',
+        movement: 'Japan Quartz Ultra-Slim (เดินเงียบไร้เสียง)',
+        size: '40 มม. (บาง 7.5 มม.)',
+        material: 'Brushed Stainless Steel 316L เคลือบ Champagne Gold',
+        glass: 'Sapphire Crystal เคลือบกันแสงสะท้อน',
+        water: '5 ATM (50 เมตร)',
+        strap: 'สายสแตนเลสสตีลถัก Milanese Mesh สีทองแชมเปญ',
+        svg: create3DWatchSVG({
+          id: 'nordic', name: 'Champagne Mesh 40mm', strapType: 'mesh',
+          bezelStops: ['#fff3d1', '#d4a359', '#8c5a2b'], strapStops: ['#8c5a2b', '#e6be78', '#734822'],
+          dialStops: ['#473324', '#261a11', '#120b07'],
+          accentColor: '#f3d59b', handColor: '#fff4d6', secColor: '#d4a359'
+        })
+      },
+      eclipse: {
+        id: 'eclipse',
+        name: 'Midnight Slim 39mm',
+        category: 'minimal',
+        badge: 'Minimalist',
+        badgeClass: 'bg-stone-500/20 border-stone-400/40 text-stone-200',
+        highlight: 'ดีไซน์ All-Black ตัดเข็มทอง / เคลือบ PVD กันรอย',
+        price: '฿9,200',
+        movement: 'High-Precision Japan Quartz',
+        size: '39 มม. (บาง 7.2 มม.)',
+        material: 'Stainless Steel 316L เคลือบ Black PVD กันรอยขีดข่วน',
+        glass: 'Smoked Sapphire Crystal กันรอยขีดข่วน',
+        water: '5 ATM (50 เมตร)',
+        strap: 'สายสแตนเลสสตีลถักสีดำด้าน (Black PVD Mesh)',
+        svg: create3DWatchSVG({
+          id: 'eclipse', name: 'Midnight Slim 39mm', strapType: 'mesh',
+          bezelStops: ['#524842', '#26201c', '#0e0b09'], strapStops: ['#171311', '#2e2622', '#0d0a09'],
+          dialStops: ['#1c1613', '#0e0b09', '#050403'],
+          accentColor: '#d4a359', handColor: '#f3d59b', secColor: '#b8843f'
+        })
+      }
+    };
+
+    const allWatches = Object.values(watchCatalog);
+
+    // 5. Render Product Grid Dynamically
+    const productGrid = document.getElementById('product-grid');
+    const productCountLabel = document.getElementById('product-count-label');
+
+    function renderProducts(filterCategory = 'all') {
+      const filtered = filterCategory === 'all'
+        ? allWatches
+        : allWatches.filter(w => w.category === filterCategory);
+
+      const categoryNames = {
+        all: 'ทั้งหมด 9 รุ่น',
+        dress: 'หมวด Dress Watch (3 รุ่น)',
+        diver: 'หมวด Diver / Sport (3 รุ่น)',
+        minimal: 'หมวด Minimalist (3 รุ่น)'
+      };
+      productCountLabel.textContent = `แสดงนาฬิกา${categoryNames[filterCategory]} จาก CHRONO LAB`;
+
+      productGrid.innerHTML = filtered.map(watch => `
+        <article class="product-card rounded-2xl bg-espresso-card border border-bronze-deep/40 overflow-hidden flex flex-col hover:border-gold-rich/80 transition-all hover:-translate-y-1.5 shadow-xl">
+          <div class="p-8 card-studio-bg flex justify-center items-center relative border-b border-bronze-deep/30">
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full border text-xs font-medium ${watch.badgeClass}">${watch.badge}</span>
+            ${watch.svg}
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-cream-text mb-1">${watch.name}</h3>
+              <p class="text-taupe-muted text-sm mb-4">${watch.highlight}</p>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-gold-metallic mb-5">${watch.price}</div>
+              <button type="button" onclick="selectSpecModel('${watch.id}', true)" class="w-full py-3 px-4 rounded-xl btn-gold-outline font-medium text-sm">
+                ดูสเปกโดยละเอียด
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 6. Filter Tabs & Category Cards Interaction
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const categoryCards = document.querySelectorAll('.category-card');
+
+    function applyFilter(category, shouldScroll = false) {
+      filterTabs.forEach(tab => {
+        if (tab.dataset.filter === category) {
+          tab.classList.remove('bg-espresso-card', 'text-taupe-muted', 'border', 'border-bronze-deep/40');
+          tab.classList.add('btn-gold-metallic');
+        } else {
+          tab.classList.remove('btn-gold-metallic');
+          tab.classList.add('bg-espresso-card', 'text-taupe-muted', 'border', 'border-bronze-deep/40');
+        }
+      });
+
+      categoryCards.forEach(card => {
+        if (card.dataset.filter === category) {
+          card.classList.add('category-active');
+        } else {
+          card.classList.remove('category-active');
+        }
+      });
+
+      renderProducts(category);
+
+      if (shouldScroll) {
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => applyFilter(tab.dataset.filter, false));
+    });
+
+    categoryCards.forEach(card => {
+      card.addEventListener('click', () => applyFilter(card.dataset.filter, true));
+    });
+
+    // 7. Technical Specifications Switcher (All 9 Models)
+    let currentSpecKey = 'classic';
+
+    function selectSpecModel(key, shouldScroll) {
+      const data = watchCatalog[key];
+      if (!data) return;
+      currentSpecKey = key;
+
+      document.getElementById('spec-model-select').value = key;
+      document.getElementById('spec-svg-preview').innerHTML = data.svg;
+      document.getElementById('spec-highlight').textContent = data.highlight;
+      document.getElementById('spec-badge').textContent = data.badge;
+      document.getElementById('spec-title').textContent = data.name;
+      document.getElementById('spec-price').textContent = data.price;
+      document.getElementById('spec-movement').textContent = data.movement;
+      document.getElementById('spec-size').textContent = data.size;
+      document.getElementById('spec-material').textContent = data.material;
+      document.getElementById('spec-glass').textContent = data.glass;
+      document.getElementById('spec-water').textContent = data.water;
+      document.getElementById('spec-strap').textContent = data.strap;
+
+      if (shouldScroll) {
+        document.getElementById('specs').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 8. Pre-select Watch in Footer Form & Scroll
+    function inquireCurrentWatch() {
+      const watchName = watchCatalog[currentSpecKey].name;
+      const selectEl = document.getElementById('watch-interest');
+      selectEl.value = watchName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('customer-name').focus();
+      }, 600);
+    }
+
+    // 9. Callback Form Submission Handling
+    const callbackForm = document.getElementById('callback-form');
+    const callbackSuccess = document.getElementById('callback-success');
+    const successMessageText = document.getElementById('success-message-text');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    callbackForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('customer-name').value.trim();
+      const contact = document.getElementById('customer-contact').value.trim();
+      const interest = document.getElementById('watch-interest').value;
+
+      if (!name || !contact) return;
+
+      const modelText = interest ? ` สำหรับรุ่น ${interest}` : '';
+      successMessageText.textContent = `ขอบคุณคุณ ${name} ที่ไว้วางใจ CHRONO LAB! ทีมงานได้รับข้อมูลของคุณ${modelText} เรียบร้อยแล้ว และจะติดต่อกลับผ่านช่องทาง (${contact}) ภายใน 30 นาทีครับ`;
+
+      callbackForm.classList.add('hidden');
+      callbackSuccess.classList.remove('hidden');
+    });
+
+    resetFormBtn.addEventListener('click', function () {
+      callbackForm.reset();
+      callbackSuccess.classList.add('hidden');
+      callbackForm.classList.remove('hidden');
+    });
+
+    // Initialize Page on Load
+    renderProducts('all');
+    selectSpecModel('classic', false);
+  </script>
+</body>
+</html>
